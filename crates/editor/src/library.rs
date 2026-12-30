@@ -63,11 +63,7 @@ fn preset_dir_from(
 /// environment paths are ignored, as the XDG Base Directory specification
 /// requires.
 pub fn user_preset_dir() -> Option<PathBuf> {
-    preset_dir_from(
-        std::env::var_os("XDG_DATA_HOME"),
-        std::env::var_os("HOME"),
-        std::env::var_os("APPDATA"),
-    )
+    preset_dir_from(std::env::var_os("XDG_DATA_HOME"), std::env::var_os("HOME"), std::env::var_os("APPDATA"))
 }
 
 /// Turns a preset name into a safe file stem (letters, digits, space, `-`,
@@ -184,7 +180,10 @@ mod tests {
         let value = |s: &str| Some(OsString::from(s));
         assert_eq!(preset_dir_from(None, None, value("relative\\data")), None);
         assert_eq!(preset_dir_from(None, None, Some(OsString::new())), None);
-        assert_eq!(preset_dir_from(None, None, value("C:\\Users\\me\\AppData\\Roaming")), Some(PathBuf::from("C:\\Users\\me\\AppData\\Roaming\\Attractor\\Presets")));
+        assert_eq!(
+            preset_dir_from(None, None, value("C:\\Users\\me\\AppData\\Roaming")),
+            Some(PathBuf::from("C:\\Users\\me\\AppData\\Roaming\\Attractor\\Presets"))
+        );
     }
 
     #[test]
